@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.flintmacro.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["MouseHandlerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

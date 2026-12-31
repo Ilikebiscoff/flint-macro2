@@ -1,0 +1,33 @@
+name: Build and release
+
+# Every push is built. If mod_version in gradle.properties has no release yet, it is published,
+# and installed copies of the mod pick it up the next time the game starts.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: ./gradlew --no-daemon build
+      - name: Publish release if this version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released"
+          else
+            gh release create "v$version" build/libs/flint-macro.jar --target "$GITHUB_SHA" --title "Flint Macro $version" --generate-notes
+          fi

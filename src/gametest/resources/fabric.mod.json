@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "flintmacro-test",
+  "version": "1",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["com.example.flintmacro.test.MacroTest"] },
+  "depends": { "flintmacro": "*" }
+}

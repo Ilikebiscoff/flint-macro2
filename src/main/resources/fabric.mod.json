@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "flintmacro",
+  "version": "${version}",
+  "name": "Flint Macro",
+  "description": "Follows a recorded path and mines gravel for flint, or nukes gravel in reach, using real rotations.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.flintmacro.FlintMacro"] },
+  "mixins": ["flintmacro.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": ">=26.4 <26.5", "java": ">=25", "fabric-api": "*" }
+}
